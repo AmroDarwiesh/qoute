@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>YOUR QOUTE</h1>
+    <H2>Made by Amro Darwish</H2>
+    <button id="btn">click</button>
+    <p id="output"> git your quote</p>
+
+    <script>
+const btn = document.getElementById("btn");
+const output = document.getElementById("output");
+
+btn.addEventListener("click", getQuote);
+
+function getQuote() {
+    fetch("https://dummyjson.com/quotes/random")
+        .then(response => response.json())
+        .then(data => {
+        
+            const quote = data.quote;
+            const author = data.author;
+            output.textContent = `"${quote}" — ${author}`;
+        })
+        .catch(error => {
+            output.textContent = "Error: Could not fetch quote.";
+            console.error("Error:", error);
+        });
+}
+
+
+
+
+    </script>
+    
+</body>
+</html>
